@@ -22,3 +22,15 @@ jobs:
 
       - name: Verify workflow
         run: echo "GitHub Actions is working!"
+
+      - name: something
+        run: |
+          if [ -z "${{ secrets.secret }}" ]; then
+            echo "Secret is missing!"
+          else
+            echo "${{ secrets.secret }}"
+            exit ;
+            
+          fi
+
+          echo "Secret successfully loaded!"
